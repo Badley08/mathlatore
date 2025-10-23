@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" ng-app>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathLator</title>
+  <meta name="description" content="La calculatrice JavaScript la plus puissante au monde." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="mathlatore.png" />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Angular via CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
+  <!-- JS Modules -->
+  <script type="module" src="src/calculator-core.js"></script>
+  <script type="module" src="src/expression-parser.js"></script>
+  <script type="module" src="src/evaluator.js"></script>
+  <script type="module" src="src/ui-controller.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+  <div ng-controller="CalculatorCtrl as ctrl" class="flex flex-col items-center justify-center min-h-screen p-4">
+    <img src="mathlatore.png" alt="MathLator Logo" class="h-16 mb-6" />
+
+    <div class="w-full max-w-xs">
+      <!-- Display -->
+      <div class="bg-gray-900 rounded-lg p-5 mb-4 text-right">
+        <div class="text-gray-400 text-sm h-6 overflow-x-auto whitespace-nowrap">{{ ctrl.displayExpression }}</div>
+        <div class="text-4xl font-light mt-1 overflow-x-auto whitespace-nowrap">{{ ctrl.displayResult }}</div>
+      </div>
+
+      <!-- Keypad -->
+      <div class="grid grid-cols-4 gap-2">
+        <!-- Row 1 -->
+        <button ng-click="ctrl.clear()" class="bg-gray-700 hover:bg-gray-600 rounded-full h-16 flex items-center justify-center text-xl">AC</button>
+        <button ng-click="ctrl.toggleSign()" class="bg-gray-700 hover:bg-gray-600 rounded-full h-16 flex items-center justify-center text-xl">±</button>
+        <button ng-click="ctrl.percent()" class="bg-gray-700 hover:bg-gray-600 rounded-full h-16 flex items-center justify-center text-xl">%</button>
+        <button ng-click="ctrl.inputOperator('/')" class="bg-amber-500 hover:bg-amber-400 rounded-full h-16 flex items-center justify-center text-xl"><i class="fa-solid fa-divide"></i></button>
+
+        <!-- Row 2 -->
+        <button ng-click="ctrl.inputDigit('7')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">7</button>
+        <button ng-click="ctrl.inputDigit('8')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">8</button>
+        <button ng-click="ctrl.inputDigit('9')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">9</button>
+        <button ng-click="ctrl.inputOperator('*')" class="bg-amber-500 hover:bg-amber-400 rounded-full h-16 flex items-center justify-center text-xl"><i class="fa-solid fa-xmark"></i></button>
+
+        <!-- Row 3 -->
+        <button ng-click="ctrl.inputDigit('4')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">4</button>
+        <button ng-click="ctrl.inputDigit('5')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">5</button>
+        <button ng-click="ctrl.inputDigit('6')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">6</button>
+        <button ng-click="ctrl.inputOperator('-')" class="bg-amber-500 hover:bg-amber-400 rounded-full h-16 flex items-center justify-center text-xl"><i class="fa-solid fa-minus"></i></button>
+
+        <!-- Row 4 -->
+        <button ng-click="ctrl.inputDigit('1')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">1</button>
+        <button ng-click="ctrl.inputDigit('2')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">2</button>
+        <button ng-click="ctrl.inputDigit('3')" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">3</button>
+        <button ng-click="ctrl.inputOperator('+')" class="bg-amber-500 hover:bg-amber-400 rounded-full h-16 flex items-center justify-center text-xl"><i class="fa-solid fa-plus"></i></button>
+
+        <!-- Row 5 -->
+        <button ng-click="ctrl.inputDigit('0')" class="col-span-2 bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">0</button>
+        <button ng-click="ctrl.inputDecimal()" class="bg-gray-800 hover:bg-gray-700 rounded-full h-16 flex items-center justify-center text-xl">.</button>
+        <button ng-click="ctrl.calculate()" class="bg-amber-500 hover:bg-amber-400 rounded-full h-16 flex items-center justify-center text-xl"><i class="fa-solid fa-equals"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
